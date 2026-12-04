@@ -1,11 +1,14 @@
 const DEFAULT_LANGUAGE = "en",
   DEFAULT_TRIGGER_KEY = "none",
+  DEFAULT_DBLCLICK_IN_POPUP = false,
   IS_HISTORY_ENABLED_BY_DEFAULT = true,
   SAVE_STATUS = document.querySelector("#save-status"),
   SAVE_OPTIONS_BUTTON = document.querySelector("#save-btn"),
   RESET_OPTIONS_BUTTON = document.querySelector("#reset-btn"),
   CLEAR_HISTORY_BUTTON = document.querySelector("#clear-history-btn"),
   DOWNLOAD_HISTORY_BUTTON = document.querySelector("#download-history-btn"),
+  TRIGGER_KEY_SELECT = document.querySelector("#popup-dblclick-key"),
+  IN_POPUP_ROW = document.querySelector("#popup-dblclick-in-popup-row"),
   OS_MAC = "mac",
   KEY_COMMAND = "Command",
   KEY_META = "meta";
@@ -17,6 +20,7 @@ function saveOptions(e) {
       interaction: {
         dblClick: {
           key: document.querySelector("#popup-dblclick-key").value,
+          inPopup: document.querySelector("#popup-dblclick-in-popup").checked,
         },
       },
       history: {
@@ -42,11 +46,19 @@ function restoreOptions() {
 
     document.querySelector("#popup-dblclick-key").value =
       (interaction.dblClick && interaction.dblClick.key) || DEFAULT_TRIGGER_KEY;
+    document.querySelector("#popup-dblclick-in-popup").checked =
+      interaction.dblClick?.inPopup ?? DEFAULT_DBLCLICK_IN_POPUP;
+    updateInPopupVisibility();
 
     document.querySelector("#store-history-checkbox").checked = history.enabled;
     document.querySelector("#num-words-in-history").innerText =
       Object.keys(definitions).length;
   });
+}
+
+// The in-popup override only matters when page double-clicks are restricted
+function updateInPopupVisibility() {
+  IN_POPUP_ROW.hidden = TRIGGER_KEY_SELECT.value === DEFAULT_TRIGGER_KEY;
 }
 
 function csvEscape(value) {
@@ -85,6 +97,7 @@ function resetOptions(e) {
       interaction: {
         dblClick: {
           key: DEFAULT_TRIGGER_KEY,
+          inPopup: DEFAULT_DBLCLICK_IN_POPUP,
         },
       },
       history: {
@@ -111,6 +124,7 @@ function showSaveStatusAnimation() {
 }
 
 document.addEventListener("DOMContentLoaded", restoreOptions);
+TRIGGER_KEY_SELECT.addEventListener("change", updateInPopupVisibility);
 
 CLEAR_HISTORY_BUTTON.addEventListener("click", clearHistory);
 DOWNLOAD_HISTORY_BUTTON.addEventListener("click", downloadHistory);

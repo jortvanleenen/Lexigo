@@ -113,6 +113,10 @@ body {
   flex-wrap: wrap;
 }
 
+.option-inline[hidden] {
+  display: none;
+}
+
 button,
 select {
   appearance: none;
