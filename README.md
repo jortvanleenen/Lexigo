@@ -1,8 +1,8 @@
 # Lexigo
 
 Lexigo is an instant, in-browser dictionary for Firefox.
-Whenever you come across an unfamiliar word online, simply double-click it (or select it and right-click) to see its
-definitions, pronunciation, and an option to learn more, without having to leave the page.
+Whenever you come across an unfamiliar word online, simply double-click it (or select it and use the right-click menu)
+to see its definitions, pronunciation, and an option to learn more, without having to leave the page.
 
 ## Installation
 
@@ -28,7 +28,7 @@ repository ([GitHub](https://github.com/jortvanleenen/lexigo)) with `npm run dev
 
 ## Usage
 
-1. Double-click a word on any page (holding your configured trigger key, if set), or select the word, right-click, and
+1. Double-click a word on any page (holding your configured trigger key, if set), or select the text, right-click, and
    choose "Look up in dictionary" from the menu.
 2. Click the speaker icon to hear the word, or "Learn more »" for a full search.
 3. Click anywhere outside the popup, or its × button, to dismiss it.
