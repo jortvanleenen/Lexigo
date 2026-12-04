@@ -1,8 +1,8 @@
 # Lexigo
 
 Lexigo is an instant, in-browser dictionary for Firefox.
-Whenever you come across an unfamiliar word online, simply double-click it to see its definitions, pronunciation, and an
-option to learn more, without having to leave the page.
+Whenever you come across an unfamiliar word online, simply double-click it (or select it and right-click) to see its
+definitions, pronunciation, and an option to learn more, without having to leave the page.
 
 ## Installation
 
@@ -13,25 +13,28 @@ repository ([GitHub](https://github.com/jortvanleenen/lexigo)) with `npm run dev
 
 ## Features
 
-- **Instant lookups**: double-click any word to get a popup with up to five definitions, grouped by part of speech,
+- **Instant lookups**: double-click any word to get a popup with up to five definitions, grouped by part of speech, 
   with example sentences where available.
+- **Right-click lookups**: select any text, right-click, and choose "Look up in dictionary".
 - **Pronunciation**: phonetic transcription plus a speaker icon that plays a recorded pronunciation, falling back to
   your browser's text-to-speech when no recording exists.
-- **Nested lookups**: double-click a word _inside_ a popup to look that up too.
+- **Nested lookups**: double-click (or select and right-click) a word _inside_ a popup to look that up too.
 - **Trigger key**: optionally require holding Ctrl, Alt, or Shift (Command on macOS) while double-clicking, so popups
-  only appear when you want them.
+  only appear when you want them, or turn double-click lookups off entirely and rely on the right-click menu.
+  Optionally, a plain double-click inside a popup can still look up words, independent of the set trigger key.
 - **Word history**: optionally store every word you look up, view the count in the options page, and export it as CSV.
 - **Learn more**: every popup links to a full web search for the word.
 - **Dark mode**: the popup and options page follow your system color scheme.
 
 ## Usage
 
-1. Double-click a word on any page (holding your configured trigger key, if set).
+1. Double-click a word on any page (holding your configured trigger key, if set), or select the word, right-click, and
+   choose "Look up in dictionary" from the menu.
 2. Click the speaker icon to hear the word, or "Learn more »" for a full search.
 3. Click anywhere outside the popup, or its × button, to dismiss it.
 
-Settings live under the extension's options page (Add-ons Manager → Lexigo → Preferences): language, trigger key, and
-word history (including CSV download and clearing).
+Various settings can be found in the extension's options page: language, trigger key (including turning double-click 
+lookups off), and word history (including CSV download and clearing).
 
 ## How it works
 
