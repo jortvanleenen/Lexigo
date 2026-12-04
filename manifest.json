@@ -36,7 +36,7 @@
   "options_ui": {
     "page": "options/options.html"
   },
-  "permissions": ["storage"],
+  "permissions": ["menus", "storage"],
   "version": "2.2.1",
   "web_accessible_resources": [
     {
