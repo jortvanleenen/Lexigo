@@ -37,7 +37,7 @@
     "page": "options/options.html"
   },
   "permissions": ["menus", "storage"],
-  "version": "2.2.1",
+  "version": "2.3.0",
   "web_accessible_resources": [
     {
       "resources": ["content/popup.html", "content/popup.css"],
