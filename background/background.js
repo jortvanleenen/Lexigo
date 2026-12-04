@@ -6,6 +6,27 @@ const FALLBACK_TIMEOUT_MS = 6000;
 const PRIMARY_PRIORITY_MS = 800;
 
 const ACTIVE_REQUESTS = new Map();
+const MENU_LOOKUP_ID = "lexigo-lookup";
+
+browser.runtime.onInstalled.addListener(() => {
+  browser.menus.create({
+    id: MENU_LOOKUP_ID,
+    title: "Look up “%s” in dictionary",
+    contexts: ["selection"],
+    documentUrlPatterns: ["http://*/*", "https://*/*"],
+  });
+});
+
+browser.menus.onClicked.addListener((info, tab) => {
+  if (info.menuItemId !== MENU_LOOKUP_ID || !tab?.id) return;
+  browser.tabs
+    .sendMessage(
+      tab.id,
+      { type: "lookup", word: info.selectionText },
+      { frameId: info.frameId ?? 0 },
+    )
+    .catch(() => {});
+});
 
 browser.runtime.onMessage.addListener((request, sender, sendResponse) => {
   if (request?.type === "cancel") {
@@ -140,8 +161,10 @@ function capitalize(text) {
 function stripHtml(text) {
   return text
     .replace(/<[^>]+>/g, "")
-    .replace(/&(amp|lt|gt|quot|#39);/g, (_, entity) =>
-      ({ amp: "&", lt: "<", gt: ">", quot: '"', "#39": "'" })[entity],
+    .replace(
+      /&(amp|lt|gt|quot|#39);/g,
+      (_, entity) =>
+        ({ amp: "&", lt: "<", gt: ">", quot: '"', "#39": "'" })[entity],
     )
     .replace(/\s+/g, " ")
     .trim();
