@@ -7,7 +7,6 @@
   </head>
   <body>
     <main id="content">
-      <h1 id="title">Lexigo Options</h1>
       <form name="options-form" action="">
         <section class="option-row">
           <label class="option-name" for="language-selector">My language</label>
@@ -32,8 +31,13 @@
                 <option value="ctrl" id="popup-dblclick-key-ctrl">Ctrl</option>
                 <option value="alt">Alt</option>
                 <option value="shift">Shift</option>
+                <option value="disabled">Never (right-click only)</option>
               </select>
             </div>
+            <p class="option-description">
+              You can always select text, right-click it, and choose
+              <em>Look up in dictionary</em>, even when double-click is turned off.
+            </p>
           </div>
         </section>
 
@@ -55,9 +59,7 @@
               <span id="num-words-in-history">0</span>
             </p>
             <div class="option-inline">
-              <button id="download-history-btn" class="btn btn-default">
-                Download history
-              </button>
+              <button id="download-history-btn">Download history</button>
               <a
                 href="#"
                 id="download-history-link"
@@ -65,16 +67,14 @@
                 download="Lexigo-words.csv"
                 >Download Lexigo word history (CSV)</a
               >
-              <button id="clear-history-btn" class="btn btn-default">
-                Clear history
-              </button>
+              <button id="clear-history-btn">Clear history</button>
             </div>
           </div>
         </section>
 
         <div class="btn-row">
-          <button id="save-btn" class="btn btn-primary">Save</button>
-          <button id="reset-btn" class="btn btn-default">Reset</button>
+          <button id="save-btn" class="btn-primary">Save options</button>
+          <button id="reset-btn">Reset options</button>
           <span id="save-status">Options saved</span>
         </div>
       </form>

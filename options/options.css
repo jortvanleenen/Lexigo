@@ -1,30 +1,64 @@
+/*
+ * Mostly mirrors Firefox's own colors, spacing and sizes (Nova).
+ */
 :root {
-  --page-bg: #f0f2f4;
-  --content-bg: #fff;
-  --text: #15181b;
-  --text-muted: #6c757d;
-  --border: #d0d7de;
-  --accent: #36c;
-  --accent-hover: #2a52a3;
-  --btn-bg: #f6f8fa;
-  --btn-bg-hover: #eaeef2;
-  --status-bg: #d4edda;
-  --status-text: #155724;
+  --background-color-box: #fff;
+  --text-color: #180e30;
+  --text-color-deemphasized: color-mix(in srgb, currentColor 69%, transparent);
+  --border-color: #b7b6ba;
+  --color-accent-primary: #764edd;
+  --link-color: #764edd;
+  --link-color-hover: #5939a8;
+  --link-color-active: #3e2976;
+  --button-text-color: #161423;
+  --button-background-color-hover: #d2c8ec;
+  --button-background-color-active: #b6aad9;
+  --button-background-color-primary: #764edd;
+  --button-background-color-primary-hover: #5939a8;
+  --button-background-color-primary-active: #3e2976;
+  --button-text-color-primary: #fff;
+  --background-color-success: #c4f1e0;
+
+  --font-size-root: 15px;
+  --font-weight-semibold: 600;
+  --border-radius-small: 8px;
+  --button-border-radius: 24px;
+  --button-min-height: 32px;
+  --focus-outline: 2px solid var(--color-accent-primary);
+  --space-xsmall: 0.25rem;
+  --space-small: 0.5rem;
+  --space-medium: 0.75rem;
+  --space-large: 1rem;
+  --space-xlarge: 1.5rem;
+
+  /* Nova's 12px chevron */
+  --chevron-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='%23161423' d='M9.933 4.369a.626.626 0 0 1 .884.884L7.472 8.598c-.26.26-.605.403-.972.403s-.712-.143-.972-.403L2.183 5.253A.62.62 0 0 1 2 4.811a.623.623 0 0 1 1.066-.442l3.345 3.345c.042.042.135.042.177 0z'/%3E%3C/svg%3E");
+  --chevron-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='%23fcfbff' d='M9.933 4.369a.626.626 0 0 1 .884.884L7.472 8.598c-.26.26-.605.403-.972.403s-.712-.143-.972-.403L2.183 5.253A.62.62 0 0 1 2 4.811a.623.623 0 0 1 1.066-.442l3.345 3.345c.042.042.135.042.177 0z'/%3E%3C/svg%3E");
+  --chevron: var(--chevron-light);
+
+  color-scheme: light dark;
+  /* eslint-disable-next-line css/use-baseline -- Firefox-only extension */
+  accent-color: var(--color-accent-primary);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --page-bg: #0c0f12;
-    --content-bg: #16191d;
-    --text: #f0f3f6;
-    --text-muted: #9aa4ae;
-    --border: #3a4149;
-    --accent: #6c9fff;
-    --accent-hover: #8ab2ff;
-    --btn-bg: #21262c;
-    --btn-bg-hover: #2b3138;
-    --status-bg: #1d3a26;
-    --status-text: #9fdcb0;
+    --background-color-box: #252428;
+    --text-color: #f2f0f8;
+    --border-color: #949297;
+    --color-accent-primary: #b89cff;
+    --link-color: #b89cff;
+    --link-color-hover: #d4c1ff;
+    --link-color-active: #eaddff;
+    --button-text-color: #fcfbff;
+    --button-background-color-hover: #75669f;
+    --button-background-color-active: #9687c0;
+    --button-background-color-primary: #b89cff;
+    --button-background-color-primary-hover: #d4c1ff;
+    --button-background-color-primary-active: #eaddff;
+    --button-text-color-primary: #252428;
+    --background-color-success: #004933;
+    --chevron: var(--chevron-dark);
   }
 }
 
@@ -33,153 +67,174 @@
 }
 
 body {
-  background-color: var(--page-bg);
-  color: var(--text);
-  font-family:
-    system-ui,
-    -apple-system,
-    "Segoe UI",
-    Roboto,
-    sans-serif;
-  font-size: 14px;
-  line-height: 1.5;
+  background-color: var(--background-color-box);
+  color: var(--text-color);
+  font: message-box;
+  font-size: var(--font-size-root);
   margin: 0;
-  padding: 24px 16px;
-}
-
-#content {
-  background-color: var(--content-bg);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  margin: 0 auto;
-  max-width: 620px;
-  padding: 28px 36px 32px;
-}
-
-#title {
-  font-size: 20px;
-  font-weight: 600;
-  margin: 0 0 8px;
-  text-align: center;
+  padding-block: var(--space-medium);
 }
 
 .option-row {
   display: grid;
   grid-template-columns: 160px 1fr;
-  gap: 16px;
-  margin-top: 28px;
-  padding-top: 24px;
-  border-top: 1px solid var(--border);
+  gap: var(--space-large);
+  padding: var(--space-large) var(--space-xsmall);
+  border-top: 1px solid var(--border-color);
+}
+
+.option-row:first-of-type {
+  border-top: none;
+  padding-top: 0;
 }
 
 .option-name {
-  font-size: 14px;
-  font-weight: 600;
+  font-size: 1em;
+  font-weight: var(--font-weight-semibold);
   margin: 0;
 }
 
 .option-value {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--space-small);
   min-width: 0;
 }
 
 .option-description {
-  color: var(--text-muted);
+  color: var(--text-color-deemphasized);
   margin: 0;
 }
 
 .option-inline {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-small);
   flex-wrap: wrap;
 }
 
+button,
 select {
-  background-color: var(--btn-bg);
-  color: var(--text);
-  border: 1px solid var(--border);
-  border-radius: 6px;
+  appearance: none;
+  min-height: var(--button-min-height);
+  color: var(--button-text-color);
+  background-color: transparent;
+  border: 1px solid var(--color-accent-primary);
+  border-radius: var(--button-border-radius);
   font: inherit;
-  padding: 4px 8px;
-}
-
-input[type="checkbox"] {
-  width: 15px;
-  height: 15px;
   margin: 0;
 }
 
+button {
+  cursor: pointer;
+  font-weight: var(--font-weight-semibold);
+  padding: var(--space-xsmall) var(--space-large);
+}
+
+select {
+  background-image: var(--chevron);
+  background-position: right 19px center;
+  background-repeat: no-repeat;
+  background-size: auto 12px;
+  font-weight: var(--font-weight-semibold);
+  padding-block: var(--space-xsmall);
+  padding-inline: 18px 31px;
+  text-overflow: ellipsis;
+}
+
+select > option {
+  background-color: var(--background-color-box);
+  color: var(--text-color);
+}
+
+button:enabled:hover,
+select:enabled:hover {
+  background-color: var(--button-background-color-hover);
+}
+
+button:enabled:hover:active,
+select:enabled:hover:active {
+  background-color: var(--button-background-color-active);
+}
+
+button:focus-visible,
+select:focus-visible {
+  outline: var(--focus-outline);
+  outline-offset: 2px;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.btn-primary {
+  background-color: var(--button-background-color-primary);
+  border-color: transparent;
+  color: var(--button-text-color-primary);
+}
+
+.btn-primary:enabled:hover {
+  background-color: var(--button-background-color-primary-hover);
+}
+
+.btn-primary:enabled:hover:active {
+  background-color: var(--button-background-color-primary-active);
+}
+
+label {
+  pointer-events: none;
+}
+
+input[type="checkbox"] + label {
+  pointer-events: auto;
+}
+
+input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  flex-shrink: 0;
+}
+
 a {
-  color: var(--accent);
-  text-decoration: none;
+  color: var(--link-color);
+  cursor: pointer;
 }
 
 a:hover {
-  text-decoration: underline;
+  color: var(--link-color-hover);
+}
+
+a:hover:active {
+  color: var(--link-color-active);
+  text-decoration: none;
+}
+
+a:focus-visible {
+  outline: var(--focus-outline);
+  outline-offset: 1px;
+  border-radius: 4px;
 }
 
 .btn-row {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-top: 28px;
-  padding-top: 24px;
-  border-top: 1px solid var(--border);
-}
-
-.btn {
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  cursor: pointer;
-  font: inherit;
-  padding: 5px 16px;
-}
-
-.btn:active {
-  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.15);
-}
-
-.btn[disabled] {
-  pointer-events: none;
-  cursor: not-allowed;
-  box-shadow: none;
-  opacity: 0.6;
-}
-
-.btn-default {
-  background-color: var(--btn-bg);
-  color: var(--text);
-}
-
-.btn-default:hover {
-  background-color: var(--btn-bg-hover);
-}
-
-.btn-primary {
-  background-color: var(--accent);
-  border-color: var(--accent);
-  color: #fff;
-}
-
-.btn-primary:hover {
-  background-color: var(--accent-hover);
-  border-color: var(--accent-hover);
+  gap: var(--space-small);
+  padding: var(--space-large) var(--space-xsmall) 0;
+  border-top: 1px solid var(--border-color);
 }
 
 #save-status {
-  background-color: var(--status-bg);
-  color: var(--status-text);
-  border-radius: 6px;
+  background-color: var(--background-color-success);
+  border-radius: var(--border-radius-small);
   opacity: 0;
-  padding: 4px 12px;
+  padding: var(--space-xsmall) var(--space-medium);
 }
 
 @media (max-width: 560px) {
   .option-row {
     grid-template-columns: 1fr;
-    gap: 8px;
+    gap: var(--space-small);
   }
 }
