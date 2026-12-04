@@ -13,7 +13,7 @@ repository ([GitHub](https://github.com/jortvanleenen/lexigo)) with `npm run dev
 
 ## Features
 
-- **Instant lookups**: double-click any word to get a popup with up to five definitions, grouped by part of speech, 
+- **Instant lookups**: double-click any word to get a popup with up to five definitions, grouped by part of speech,
   with example sentences where available.
 - **Right-click lookups**: select any text, right-click, and choose "Look up in dictionary".
 - **Pronunciation**: phonetic transcription plus a speaker icon that plays a recorded pronunciation, falling back to
@@ -33,7 +33,7 @@ repository ([GitHub](https://github.com/jortvanleenen/lexigo)) with `npm run dev
 2. Click the speaker icon to hear the word, or "Learn more »" for a full search.
 3. Click anywhere outside the popup, or its × button, to dismiss it.
 
-Various settings can be found in the extension's options page: language, trigger key (including turning double-click 
+Various settings can be found in the extension's options page: language, trigger key (including turning double-click
 lookups off), and word history (including CSV download and clearing).
 
 ## How it works
@@ -58,6 +58,7 @@ Quality checks:
 npm run lint       # ESLint with auto-fix (lint:check to only report)
 npm run format     # Prettier write (format:check to only report)
 npm run lint:ext   # addons-linter, the same validation AMO runs on submission
+npm run tidy       # all three of the above in sequence
 ```
 
 ## Credits

@@ -19,6 +19,6 @@
     "lint:ext": "web-ext --config=web-ext.config.mjs lint",
     "format": "prettier . --write",
     "format:check": "prettier . --check",
-    "prepare": "npm run lint && npm run format && npm run lint:ext"
+    "tidy": "npm run lint && npm run format && npm run lint:ext"
   }
 }
