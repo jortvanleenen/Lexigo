@@ -1,8 +1,12 @@
 const DEFAULT_LANGUAGE = "en";
 const DEFAULT_TRIGGER_KEY = "none";
+// Trigger key value that turns off double-click lookups entirely
+const TRIGGER_KEY_DISABLED = "disabled";
+const DEFAULT_DBLCLICK_IN_POPUP = false;
 const STATUS_UPDATE_DELAY_MS = 2000;
 let LANGUAGE = DEFAULT_LANGUAGE;
 let TRIGGER_KEY = DEFAULT_TRIGGER_KEY;
+let DBLCLICK_IN_POPUP = DEFAULT_DBLCLICK_IN_POPUP;
 
 let POPUP_ID = 0;
 const POPUP_LINKS = new Map();
@@ -191,15 +195,14 @@ function noMeaningFound(popupDiv) {
 /**
  * Open a modal popup with the definition of the selected word.
  *
- * @param event {Event} The event that triggered the popup.
+ * @param info {?Object} The selection info, see getSelectionInfo.
+ * @param fromPopup {?HTMLElement} The popup the selection was made in, if any.
  */
-function openModal(event) {
-  const info = getSelectionInfo(event);
+function openModal(info, fromPopup) {
   if (!info) {
     return;
   }
 
-  const fromPopup = eventFromPopup(event);
   if (fromPopup) {
     pruneSubtree(fromPopup.dataset.id);
   }
@@ -245,12 +248,57 @@ function openModal(event) {
 }
 
 document.addEventListener("dblclick", (e) => {
+  const fromPopup = eventFromPopup(e);
+  if (fromPopup && DBLCLICK_IN_POPUP) {
+    openModal(getSelectionInfo(e), fromPopup);
+    return;
+  }
+  if (TRIGGER_KEY === TRIGGER_KEY_DISABLED) {
+    return;
+  }
   if (
     TRIGGER_KEY === "none" ||
     (typeof e[`${TRIGGER_KEY}Key`] === "boolean" && e[`${TRIGGER_KEY}Key`])
   ) {
-    openModal(e);
+    openModal(getSelectionInfo(e), fromPopup);
   }
+});
+
+let LAST_CONTEXT_MENU = null;
+document.addEventListener(
+  "contextmenu",
+  (e) => {
+    LAST_CONTEXT_MENU = {
+      clientX: e.clientX,
+      clientY: e.clientY,
+      fromPopup: eventFromPopup(e),
+    };
+  },
+  true,
+);
+
+browser.runtime.onMessage.addListener((message) => {
+  if (message?.type !== "lookup") {
+    return;
+  }
+
+  const context = LAST_CONTEXT_MENU ?? { clientX: 0, clientY: 0 };
+  const info =
+    getSelectionInfo(context) ??
+    (message.word?.trim()
+      ? {
+          word: message.word.trim(),
+          range: null,
+          clientX: context.clientX,
+          clientY: context.clientY,
+        }
+      : null);
+
+  const fromPopup = context.fromPopup?.isConnected ? context.fromPopup : null;
+  if (!fromPopup) {
+    removeAllPopups();
+  }
+  openModal(info, fromPopup);
 });
 
 /**
@@ -289,8 +337,8 @@ function getSelectionInfo(event) {
 function createAnchor(info) {
   return {
     getBoundingClientRect() {
-      const rect = info.range.getBoundingClientRect();
-      if (rect.width || rect.height) {
+      const rect = info.range?.getBoundingClientRect();
+      if (rect && (rect.width || rect.height)) {
         return rect;
       }
       return {
@@ -304,7 +352,7 @@ function createAnchor(info) {
         right: info.clientX,
       };
     },
-    contextElement: info.range.startContainer?.parentElement ?? undefined,
+    contextElement: info.range?.startContainer?.parentElement ?? undefined,
   };
 }
 
@@ -461,6 +509,8 @@ function applySettings(results) {
 
   LANGUAGE = language;
   TRIGGER_KEY = interaction.dblClick?.key ?? DEFAULT_TRIGGER_KEY;
+  DBLCLICK_IN_POPUP =
+    interaction.dblClick?.inPopup ?? DEFAULT_DBLCLICK_IN_POPUP;
 }
 
 browser.storage.local.get().then(applySettings);
@@ -479,7 +529,9 @@ browser.storage.onChanged.addListener((changes, areaName) => {
   if (Object.keys(updated).length) {
     applySettings({
       language: LANGUAGE,
-      interaction: { dblClick: { key: TRIGGER_KEY } },
+      interaction: {
+        dblClick: { key: TRIGGER_KEY, inPopup: DBLCLICK_IN_POPUP },
+      },
       ...updated,
     });
   }
