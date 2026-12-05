@@ -1,6 +1,7 @@
 const DEFAULT_LANGUAGE = "en",
   DEFAULT_TRIGGER_KEY = "none",
   DEFAULT_DBLCLICK_IN_POPUP = false,
+  DEFAULT_CONTEXT_MENU_ENABLED = true,
   IS_HISTORY_ENABLED_BY_DEFAULT = true,
   SAVE_STATUS = document.querySelector("#save-status"),
   SAVE_OPTIONS_BUTTON = document.querySelector("#save-btn"),
@@ -9,6 +10,8 @@ const DEFAULT_LANGUAGE = "en",
   DOWNLOAD_HISTORY_BUTTON = document.querySelector("#download-history-btn"),
   TRIGGER_KEY_SELECT = document.querySelector("#popup-dblclick-key"),
   IN_POPUP_ROW = document.querySelector("#popup-dblclick-in-popup-row"),
+  CONTEXT_MENU_CHECKBOX = document.querySelector("#context-menu-checkbox"),
+  NO_LOOKUP_WARNING = document.querySelector("#no-lookup-warning"),
   OS_MAC = "mac",
   KEY_COMMAND = "Command",
   KEY_META = "meta";
@@ -21,6 +24,9 @@ function saveOptions(e) {
         dblClick: {
           key: document.querySelector("#popup-dblclick-key").value,
           inPopup: document.querySelector("#popup-dblclick-in-popup").checked,
+        },
+        contextMenu: {
+          enabled: CONTEXT_MENU_CHECKBOX.checked,
         },
       },
       history: {
@@ -48,7 +54,10 @@ function restoreOptions() {
       (interaction.dblClick && interaction.dblClick.key) || DEFAULT_TRIGGER_KEY;
     document.querySelector("#popup-dblclick-in-popup").checked =
       interaction.dblClick?.inPopup ?? DEFAULT_DBLCLICK_IN_POPUP;
+    CONTEXT_MENU_CHECKBOX.checked =
+      interaction.contextMenu?.enabled ?? DEFAULT_CONTEXT_MENU_ENABLED;
     updateInPopupVisibility();
+    updateNoLookupWarning();
 
     document.querySelector("#store-history-checkbox").checked = history.enabled;
     document.querySelector("#num-words-in-history").innerText =
@@ -59,6 +68,11 @@ function restoreOptions() {
 // The in-popup override only matters when page double-clicks are restricted
 function updateInPopupVisibility() {
   IN_POPUP_ROW.hidden = TRIGGER_KEY_SELECT.value === DEFAULT_TRIGGER_KEY;
+}
+
+function updateNoLookupWarning() {
+  NO_LOOKUP_WARNING.hidden =
+    TRIGGER_KEY_SELECT.value !== "disabled" || CONTEXT_MENU_CHECKBOX.checked;
 }
 
 function csvEscape(value) {
@@ -99,6 +113,9 @@ function resetOptions(e) {
           key: DEFAULT_TRIGGER_KEY,
           inPopup: DEFAULT_DBLCLICK_IN_POPUP,
         },
+        contextMenu: {
+          enabled: DEFAULT_CONTEXT_MENU_ENABLED,
+        },
       },
       history: {
         enabled: IS_HISTORY_ENABLED_BY_DEFAULT,
@@ -124,7 +141,11 @@ function showSaveStatusAnimation() {
 }
 
 document.addEventListener("DOMContentLoaded", restoreOptions);
-TRIGGER_KEY_SELECT.addEventListener("change", updateInPopupVisibility);
+TRIGGER_KEY_SELECT.addEventListener("change", () => {
+  updateInPopupVisibility();
+  updateNoLookupWarning();
+});
+CONTEXT_MENU_CHECKBOX.addEventListener("change", updateNoLookupWarning);
 
 CLEAR_HISTORY_BUTTON.addEventListener("click", clearHistory);
 DOWNLOAD_HISTORY_BUTTON.addEventListener("click", downloadHistory);

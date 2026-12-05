@@ -31,7 +31,7 @@
                 <option value="ctrl" id="popup-dblclick-key-ctrl">Ctrl</option>
                 <option value="alt">Alt</option>
                 <option value="shift">Shift</option>
-                <option value="disabled">Never (right-click only)</option>
+                <option value="disabled">Never</option>
               </select>
             </div>
             <div class="option-inline" id="popup-dblclick-in-popup-row">
@@ -44,11 +44,22 @@
                 Inside a pop-up, always look up on a plain double-click
               </label>
             </div>
-            <p class="option-description">
-              You can always select text, right-click it, and choose
-              <em>Look up in dictionary</em>, even when double-click is turned
-              off.
-            </p>
+          </div>
+        </section>
+
+        <section class="option-row">
+          <h2 class="option-name">Right-click menu</h2>
+          <div class="option-value">
+            <div class="option-inline">
+              <input
+                type="checkbox"
+                name="context-menu-checkbox"
+                id="context-menu-checkbox"
+              />
+              <label for="context-menu-checkbox">
+                Show "Look up in dictionary" for selected text on right-click
+              </label>
+            </div>
           </div>
         </section>
 
@@ -82,6 +93,19 @@
             </div>
           </div>
         </section>
+
+        <div class="message-bar" id="no-lookup-warning" role="alert" hidden>
+          <svg class="message-bar-icon" viewBox="0 0 16 16" aria-hidden="true">
+            <path
+              fill="currentColor"
+              d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0zm0 1.25a6.75 6.75 0 1 0 0 13.5 6.75 6.75 0 0 0 0-13.5zM8 10.5a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm0-7a.75.75 0 0 1 .75.75v4.5a.75.75 0 0 1-1.5 0v-4.5A.75.75 0 0 1 8 3.5z"
+            />
+          </svg>
+          <span>
+            With both double-click and the right-click menu turned off, Lexigo
+            has no way to look up words.
+          </span>
+        </div>
 
         <div class="btn-row">
           <button id="save-btn" class="btn-primary">Save options</button>
