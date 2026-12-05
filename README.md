@@ -15,7 +15,8 @@ repository ([GitHub](https://github.com/jortvanleenen/lexigo)) with `npm run dev
 
 - **Instant lookups**: double-click any word to get a popup with up to five definitions, grouped by part of speech,
   with example sentences where available.
-- **Right-click lookups**: select any text, right-click, and choose "Look up in dictionary".
+- **Right-click lookups**: select any text, right-click, and choose "Look up in dictionary". The menu entry can be
+  hidden from the options page if you prefer to only use double-click.
 - **Pronunciation**: phonetic transcription plus a speaker icon that plays a recorded pronunciation, falling back to
   your browser's text-to-speech when no recording exists.
 - **Nested lookups**: double-click (or select and right-click) a word _inside_ a popup to look that up too.
@@ -34,7 +35,7 @@ repository ([GitHub](https://github.com/jortvanleenen/lexigo)) with `npm run dev
 3. Click anywhere outside the popup, or its × button, to dismiss it.
 
 Various settings can be found in the extension's options page: language, trigger key (including turning double-click
-lookups off), and word history (including CSV download and clearing).
+lookups off), showing or hiding the right-click menu entry, and word history (including CSV download and clearing).
 
 ## How it works
 
