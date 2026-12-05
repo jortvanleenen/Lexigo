@@ -1,4 +1,5 @@
 const DEFAULT_HISTORY_SETTING = { enabled: true };
+const DEFAULT_CONTEXT_MENU_ENABLED = true;
 const MAX_DEFINITIONS = 5;
 const PRIMARY_TIMEOUT_MS = 4000;
 const FALLBACK_TIMEOUT_MS = 6000;
@@ -8,13 +9,29 @@ const PRIMARY_PRIORITY_MS = 800;
 const ACTIVE_REQUESTS = new Map();
 const MENU_LOOKUP_ID = "lexigo-lookup";
 
+function isContextMenuEnabled(interaction) {
+  return interaction?.contextMenu?.enabled ?? DEFAULT_CONTEXT_MENU_ENABLED;
+}
+
 browser.runtime.onInstalled.addListener(() => {
-  browser.menus.create({
-    id: MENU_LOOKUP_ID,
-    title: "Look up “%s” in dictionary",
-    contexts: ["selection"],
-    documentUrlPatterns: ["http://*/*", "https://*/*"],
+  browser.storage.local.get("interaction").then((results) => {
+    browser.menus.create({
+      id: MENU_LOOKUP_ID,
+      title: "Look up “%s” in dictionary",
+      contexts: ["selection"],
+      documentUrlPatterns: ["http://*/*", "https://*/*"],
+      visible: isContextMenuEnabled(results.interaction),
+    });
   });
+});
+
+browser.storage.onChanged.addListener((changes, areaName) => {
+  if (areaName !== "local" || !changes.interaction) return;
+  browser.menus
+    .update(MENU_LOOKUP_ID, {
+      visible: isContextMenuEnabled(changes.interaction.newValue),
+    })
+    .catch(() => {});
 });
 
 browser.menus.onClicked.addListener((info, tab) => {
